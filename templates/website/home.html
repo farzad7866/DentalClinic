@@ -582,11 +582,9 @@
   </section>
   <!-- ***** Blog Area End ***** -->
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-
-    const section = document.querySelector(".before-after-area");
-    if (!section) return;
 
     const cases = [
         {
@@ -601,6 +599,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     ];
 
+    const section = document.querySelector(".before-after-area");
+    if (!section || section.dataset.sliderReady === "true") return;
+
     const beforeImg = section.querySelector(".before-image img");
     const afterImg = section.querySelector(".after-image img");
     const title = section.querySelector(".treatment-name h4");
@@ -612,6 +613,8 @@ document.addEventListener("DOMContentLoaded", function () {
         console.error("Before & After elements not found.");
         return;
     }
+
+    section.dataset.sliderReady = "true";
 
     let currentIndex = 0;
 
@@ -627,22 +630,17 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    prev.addEventListener("click", function (event) {
-        event.preventDefault();
+    prev.addEventListener("click", function () {
         showCase(currentIndex - 1);
     });
 
-    next.addEventListener("click", function (event) {
-        event.preventDefault();
+    next.addEventListener("click", function () {
         showCase(currentIndex + 1);
     });
 
     dots.forEach((dot, index) => {
-        dot.addEventListener("click", function (event) {
-            event.preventDefault();
-            if (index < cases.length) {
-                showCase(index);
-            }
+        dot.addEventListener("click", function () {
+            if (index < cases.length) showCase(index);
         });
     });
 
