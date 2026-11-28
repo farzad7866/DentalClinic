@@ -166,7 +166,7 @@ ul {
   top: 0;
   width: 30px;
   height: 30px;
-  background-color: #00aeef;
+  background-color: #7B1FA2;
   text-align: center;
   right: 0;
   padding-right: 0;
@@ -592,7 +592,7 @@ ul {
     top: 50%;
     left: -100px;
     margin-top: -20px;
-    color: #b7b7b7;
+    color: #7B1FA2;
     font-size: 50px;
     line-height: 40px;
     opacity: 0;
@@ -1659,6 +1659,387 @@ a.btn.dento-btn.booking-btn:active {
     border-color: #641A86 !important;
     color: #FFFFFF !important;
 }
-/* Change Book Appointment button to purple */
 
-/*# sourceMappingURL=style.css.map */
+/* =========================================
+   BEFORE & AFTER - PAYAM E SEHAT
+   Brand Colors: Purple
+========================================= */
+
+.before-after-area {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0;
+    margin: 40px 0;
+    border-radius: 30px;
+    background:
+        radial-gradient(ellipse at top left, #9B55B5 0%, transparent 35%),
+        radial-gradient(ellipse at bottom right, #7B1FA2 0%, transparent 35%),
+        linear-gradient(135deg, #54206F, #7B1FA2, #54206F);
+    isolation: isolate;
+}
+
+.before-after-area::before,
+.before-after-area::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(183, 138, 208, 0.16);
+    transform: rotate(-25deg);
+    z-index: -1;
+}
+
+.before-after-area::before {
+    top: -100px;
+    left: -100px;
+}
+
+.before-after-area::after {
+    bottom: -120px;
+    right: -100px;
+}
+
+/* Heading */
+.before-after-heading {
+    margin-bottom: 40px;
+}
+
+.before-after-label {
+    display: inline-block;
+    padding: 10px 28px;
+    border-radius: 30px;
+    background: #F5EDF9;
+    color: #7B1FA2;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.before-after-heading h2 {
+    color: #FFFFFF;
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.before-after-line {
+    width: 100px;
+    height: 4px;
+    border-radius: 5px;
+    background: #B78AD0;
+    margin: 0 auto;
+}
+
+/* Comparison Card */
+.before-after-card {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 15px;
+    background: #FFFFFF;
+    border-radius: 28px;
+    box-shadow: 0 15px 45px rgba(35, 0, 50, 0.30);
+}
+
+/* Images */
+.before-after-images {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.before-image,
+.after-image {
+    position: relative;
+    width: 50%;
+    min-width: 0;
+    height: 300px;
+    overflow: hidden;
+}
+
+.before-image {
+    border-right: 2px solid #FFFFFF;
+}
+
+.before-after-images img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Image Labels */
+.image-label {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 9px 28px;
+    border-radius: 25px;
+    background: #54206F;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.after-image .image-label {
+    background: #7B1FA2;
+}
+
+/* Treatment Name */
+.treatment-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 18px 10px 8px;
+    color: #7B1FA2;
+}
+
+.treatment-name span {
+    font-size: 32px;
+}
+
+.treatment-name h4 {
+    margin: 0;
+    color: #54206F;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Pagination Dots */
+.before-after-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.before-after-dots span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #D9C2E5;
+}
+
+.before-after-dots span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #D9C2E5;
+    opacity: 0.55;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.before-after-dots span.active {
+    background: #7B1FA2;
+    opacity: 1;
+    transform: scale(1.35);
+    box-shadow: 0 0 8px rgba(123, 31, 162, 0.4);
+}
+
+/* View More Button */
+.before-after-button {
+    display: inline-block;
+    padding: 15px 38px;
+    border-radius: 35px;
+    background: linear-gradient(100deg, #9B55B5, #7B1FA2);
+    color: #FFFFFF !important;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none !important;
+    box-shadow: 0 8px 20px rgba(80, 0, 130, 0.3);
+    transition: all 0.3s ease;
+}
+
+.before-after-button:hover {
+    background: #54206F;
+    transform: translateY(-4px);
+}
+
+.before-after-button span {
+    margin-left: 12px;
+    font-size: 23px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 767px) {
+
+    .before-after-area {
+        padding: 55px 0;
+        border-radius: 18px;
+    }
+
+    .before-after-heading h2 {
+        font-size: 28px;
+    }
+
+    .before-after-label {
+        font-size: 15px;
+        padding: 8px 20px;
+    }
+
+    .before-after-card {
+        padding: 8px;
+        border-radius: 18px;
+    }
+
+    .before-image,
+    .after-image {
+        height: 190px;
+    }
+
+    .image-label {
+        bottom: 8px;
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+
+    .treatment-name h4 {
+        font-size: 17px;
+    }
+
+    .treatment-name span {
+        font-size: 25px;
+    }
+
+    .before-after-button {
+        padding: 12px 25px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .before-image,
+    .after-image {
+        height: 155px;
+    }
+
+    .before-after-heading h2 {
+        font-size: 24px;
+    }
+}س
+/* Before & After Navigation Arrows */
+
+.before-after-card {
+    position: relative;
+}
+
+.before-after-arrow {
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #7B1FA2;
+    color: #FFFFFF;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 5;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.before-after-arrow:hover {
+    background: #54206F;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.before-after-arrow.prev {
+    left: -22px;
+}
+
+.before-after-arrow.next {
+    right: -22px;
+}
+
+@media (max-width: 767px) {
+    .before-after-arrow {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .before-after-arrow.prev {
+        left: -8px;
+    }
+
+    .before-after-arrow.next {
+        right: -8px;
+    }
+}
+/* Fix Before & After Arrows Position */
+
+.before-after-card {
+    position: relative;
+}
+
+.before-after-arrow {
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.before-after-arrow.prev {
+    left: 12px;
+}
+
+.before-after-arrow.next {
+    right: 12px;
+}
+
+.before-after-arrow:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+@media (max-width: 767px) {
+    .before-after-arrow.prev {
+        left: 8px;
+    }
+
+    .before-after-arrow.next {
+        right: 8px;
+    }
+}
+/* Fix Before & After Arrows Position */
+
+.before-after-card {
+    position: relative;
+}
+
+.before-after-arrow {
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.before-after-arrow.prev {
+    left: 12px;
+}
+
+.before-after-arrow.next {
+    right: 12px;
+}
+
+.before-after-arrow:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+@media (max-width: 767px) {
+    .before-after-arrow.prev {
+        left: 8px;
+    }
+
+    .before-after-arrow.next {
+        right: 8px;
+    }
+}

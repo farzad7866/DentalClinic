@@ -221,6 +221,66 @@
   </section>
   <!-- Dento Service Area End -->
 
+
+  <!-- Before & After Area Start -->
+  <section class="before-after-area">
+    <div class="container">
+
+      <div class="before-after-heading text-center">
+        <span class="before-after-label">
+          Before &amp; After
+        </span>
+
+        <h2>Smile Transformations</h2>
+        <div class="before-after-line"></div>
+      </div>
+
+     <div class="before-after-card">
+
+    <button class="before-after-arrow prev" type="button" aria-label="Previous case">
+        &#10094;
+    </button>
+
+    <div class="before-after-images">
+
+        <div class="before-image">
+            <img src="{% static 'website/img/before-after/before-1.jpg' %}" alt="Before dental treatment">
+            <span class="image-label">Before</span>
+        </div>
+
+        <div class="after-image">
+            <img src="{% static 'website/img/before-after/after-1.jpg' %}" alt="After dental treatment">
+            <span class="image-label">After</span>
+        </div>
+
+    </div>
+
+    <button class="before-after-arrow next" type="button" aria-label="Next case">
+        &#10095;
+    </button>
+
+    <div class="treatment-name">
+        <span>♧</span>
+        <h4>Orthodontic Treatment</h4>
+    </div>
+
+    </div>
+        </div>
+    <div class="before-after-dots">
+      <span class="active" data-index="0"></span>
+      <span data-index="1"></span>
+    </div>
+      <div class="before-after-more text-center">
+        <a href="#" class="before-after-button">
+          View More Cases <span>›</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+  <!-- Before & After Area End -->
+
+
   <!-- Dento Pricing Table Area Start -->
   <section class="dento-pricing-table-area section-padding-100">
     <div class="container">
@@ -521,4 +581,62 @@
     </div>
   </section>
   <!-- ***** Blog Area End ***** -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cases = [
+        {
+            before: "{% static 'website/img/before-after/before-1.jpg' %}",
+            after: "{% static 'website/img/before-after/after-1.jpg' %}",
+            title: "Orthodontic Treatment"
+        },
+        {
+            before: "{% static 'website/img/before-after/before-2.jpg' %}",
+            after: "{% static 'website/img/before-after/after-2.jpg' %}",
+            title: "Orthodontic Treatment"
+        }
+    ];
+
+    const beforeImg = document.querySelector(".before-image img");
+    const afterImg = document.querySelector(".after-image img");
+    const title = document.querySelector(".treatment-name h4");
+    const dots = document.querySelectorAll(".before-after-dots span");
+    const prev = document.querySelector(".before-after-arrow.prev");
+    const next = document.querySelector(".before-after-arrow.next");
+        if (!beforeImg || !afterImg || !title || !prev || !next || dots.length !== cases.length) {
+      console.error("Before & After elements not found.");
+      return;
+      }
+    let currentIndex = 0;
+
+    function showCase(index) {
+        currentIndex = (index + cases.length) % cases.length;
+
+        beforeImg.src = cases[currentIndex].before;
+        afterImg.src = cases[currentIndex].after;
+        title.textContent = cases[currentIndex].title;
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentIndex);
+        });
+    }
+
+    prev.addEventListener("click", function () {
+        showCase(currentIndex - 1);
+    });
+
+    next.addEventListener("click", function () {
+        showCase(currentIndex + 1);
+    });
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", function () {
+            showCase(index);
+        });
+    });
+
+    showCase(0);
+});
+</script>  
+
 {% endblock %}
