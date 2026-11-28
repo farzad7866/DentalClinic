@@ -581,8 +581,12 @@
     </div>
   </section>
   <!-- ***** Blog Area End ***** -->
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+
+    const section = document.querySelector(".before-after-area");
+    if (!section) return;
 
     const cases = [
         {
@@ -597,16 +601,18 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     ];
 
-    const beforeImg = document.querySelector(".before-image img");
-    const afterImg = document.querySelector(".after-image img");
-    const title = document.querySelector(".treatment-name h4");
-    const dots = document.querySelectorAll(".before-after-dots span");
-    const prev = document.querySelector(".before-after-arrow.prev");
-    const next = document.querySelector(".before-after-arrow.next");
-        if (!beforeImg || !afterImg || !title || !prev || !next || dots.length !== cases.length) {
-      console.error("Before & After elements not found.");
-      return;
-      }
+    const beforeImg = section.querySelector(".before-image img");
+    const afterImg = section.querySelector(".after-image img");
+    const title = section.querySelector(".treatment-name h4");
+    const prev = section.querySelector(".before-after-arrow.prev");
+    const next = section.querySelector(".before-after-arrow.next");
+    const dots = section.querySelectorAll(".before-after-dots span");
+
+    if (!beforeImg || !afterImg || !title || !prev || !next) {
+        console.error("Before & After elements not found.");
+        return;
+    }
+
     let currentIndex = 0;
 
     function showCase(index) {
@@ -621,22 +627,28 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    prev.addEventListener("click", function () {
+    prev.addEventListener("click", function (event) {
+        event.preventDefault();
         showCase(currentIndex - 1);
     });
 
-    next.addEventListener("click", function () {
+    next.addEventListener("click", function (event) {
+        event.preventDefault();
         showCase(currentIndex + 1);
     });
 
     dots.forEach((dot, index) => {
-        dot.addEventListener("click", function () {
-            showCase(index);
+        dot.addEventListener("click", function (event) {
+            event.preventDefault();
+            if (index < cases.length) {
+                showCase(index);
+            }
         });
     });
 
     showCase(0);
 });
-</script>  
+</script>
+
 
 {% endblock %}
