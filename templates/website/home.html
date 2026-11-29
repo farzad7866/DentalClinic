@@ -583,6 +583,7 @@
   <!-- ***** Blog Area End ***** -->
 
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -600,6 +601,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
     const section = document.querySelector(".before-after-area");
+
     if (!section || section.dataset.sliderReady === "true") return;
 
     const beforeImg = section.querySelector(".before-image img");
@@ -617,6 +619,7 @@ document.addEventListener("DOMContentLoaded", function () {
     section.dataset.sliderReady = "true";
 
     let currentIndex = 0;
+    let autoSlide;
 
     function showCase(index) {
         currentIndex = (index + cases.length) % cases.length;
@@ -630,21 +633,55 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    function stopAutoSlide() {
+        clearInterval(autoSlide);
+    }
+
+    function startAutoSlide() {
+        stopAutoSlide();
+
+        if (document.hidden) return;
+
+        autoSlide = setInterval(function () {
+            showCase(currentIndex + 1);
+        }, 5000);
+    }
+
+    function manualChange(index) {
+        showCase(index);
+        startAutoSlide();
+    }
+
     prev.addEventListener("click", function () {
-        showCase(currentIndex - 1);
+        manualChange(currentIndex - 1);
     });
 
     next.addEventListener("click", function () {
-        showCase(currentIndex + 1);
+        manualChange(currentIndex + 1);
     });
 
     dots.forEach((dot, index) => {
         dot.addEventListener("click", function () {
-            if (index < cases.length) showCase(index);
+            if (index < cases.length) {
+                manualChange(index);
+            }
         });
     });
 
+    section.addEventListener("mouseenter", stopAutoSlide);
+    section.addEventListener("mouseleave", startAutoSlide);
+
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            stopAutoSlide();
+        } else {
+            startAutoSlide();
+        }
+    });
+
     showCase(0);
+    startAutoSlide();
+
 });
 </script>
 
