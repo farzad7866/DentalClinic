@@ -2043,3 +2043,68 @@ a.btn.dento-btn.booking-btn:active {
         right: 8px;
     }
 }
+
+/* =========================================
+   PREMIUM DENTAL DECORATIONS
+   Payam E Sehat Dental Clinic
+========================================= */
+
+.before-after-area {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Decorative tooth shapes */
+.before-after-area::before,
+.before-after-area::after {
+    content: "";
+    position: absolute;
+    background-image: url("/static/website/img/decorations/dental-teeth.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
+    z-index: -1;
+    filter: brightness(0) invert(1);
+}
+
+/* Top-left decoration */
+.before-after-area::before {
+    width: 170px;
+    height: 170px;
+    top: 35px;
+    left: 35px;
+    opacity: 0.13;
+    transform: rotate(-18deg);
+}
+
+/* Bottom-right decoration */
+.before-after-area::after {
+    width: 125px;
+    height: 125px;
+    bottom: 30px;
+    right: 40px;
+    opacity: 0.10;
+    transform: rotate(18deg);
+}
+
+/* Mobile adjustment */
+@media (max-width: 767px) {
+    .before-after-area::before {
+        width: 95px;
+        height: 95px;
+        top: 15px;
+        left: 10px;
+        opacity: 0.10;
+    }
+
+    .before-after-area::after {
+        width: 80px;
+        height: 80px;
+        bottom: 15px;
+        right: 10px;
+        opacity: 0.08;
+    }
+}
+
